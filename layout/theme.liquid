@@ -9,9 +9,31 @@
     <link rel="canonical" href="{{ canonical_url }}">
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
     {{ content_for_header }}
+
+    <style>
+      :root {
+        --primary-color: {{ settings.primary_color }};
+        --secondary-color: {{ settings.secondary_color }};
+      }
+
+      {% assign header_font = settings.type_header_font %}
+      {% assign base_font = settings.type_body_font %}
+      {{ header_font | font_face }}
+      {{ base_font | font_face }}
+      h1, h2, h3, h4, h5, h6 {
+        font-family: {{ header_font.family }};
+        font-weight: {{ header_font.weight }};
+      }
+      body {
+        font-family: {{ base_font.family }};
+      }
+    </style>
+
+    {{ 'app.css' | asset_url | stylesheet_tag }}
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
   </head>
   <body>
-
 
     {%- section 'announcement-bar' -%}
     {%- section 'header' -%}

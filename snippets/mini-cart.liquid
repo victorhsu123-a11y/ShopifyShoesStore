@@ -1,0 +1,24 @@
+<div class="cart-drawer-container" 
+      x-data="{ showCart: false }" 
+      x-show="showCart"
+      @toggle-cart.window="showCart = !showCart">
+
+  <div class="drawer-backdrop" x-show="showCart" @click="showCart = false"></div>
+
+  <div class="drawer-content"
+        x-show="showCart"
+        x-transition:enter="cart-enter"
+        x-transition:enter-start="cart-enter-start"
+        x-transition:enter-end="cart-enter-end"
+        x-transition:leave="cart-leave"
+        x-transition:leave-start="cart-leave-start"
+        x-transition:leave-end="cart-leave-end">
+
+    <button type="button" class="close-drawer" @click="showCart = false">{% render 'icon-close' %}</button>
+    
+    <div class="cart-content">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+    </div>
+  </div>
+
+</div>

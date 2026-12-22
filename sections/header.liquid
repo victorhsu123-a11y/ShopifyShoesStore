@@ -1,0 +1,115 @@
+<header class="secondary-bg">
+  <div class="max-width mx-auto py-10 px-10">
+    <div class="flex justify-between align-center">
+      
+      {% comment %} Logo {% endcomment %}
+      <div class="brand-logo">
+        {% if settings.logo != blank %}
+          {% comment %} 
+          <img src="{{ settings.logo | img_url: 'master' }}" alt="Logo" /> 
+          {% endcomment %}
+          {{ settings.logo | image_url: width:settings.logo_width | image_tag }}
+        {% else %}
+            {{ shop.name }}
+        {% endif %}
+      </div>
+
+      {% comment %} Navigation {% endcomment %}
+      <div class="navigation">
+        <ul class="list-style-none flex gap-20">
+
+          {% for link in section.settings.main_menu.links %}
+            {% if link.links.size > 0 %}
+              <li class="dropdown">
+
+                <a href="{{ link.url }}" class="flex align-center gap-10">
+                  {{ link.title }}
+                  {% render 'icon-dropdown' %}
+                </a>
+
+                <ul class="list-style-none drop-down-items">
+                  {% for child in link.links %}
+                    <li class="child-dropdown">
+                      <a href="{{ child.url }}" class="flex align-center gap-10">
+                        {{ child.title }}
+                        {% if child.links.size > 0 %}
+                          {% render 'icon-arrow-right' %}
+                        {% endif %}
+                      </a>
+
+                      {% if child.links.size > 0 %}
+                        <ul class="list-style-none">
+                          {% for grand_child in child.links %}
+                            <li><a href="{{ grand_child.url }}">{{ grand_child.title }}</a></li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+
+              </li>
+            {% else %}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {% endif %}
+
+          {% endfor %}
+        </ul>
+      </div>
+
+      {% comment %} Nav Icons {% endcomment %}
+      <div class="nav-icons flex justify-end">
+        <ul class="list-style-none flex gap-10 align-center">
+          <li><button type="button" class="nav-button" @click="$dispatch('toggle-search')">{% render 'icon-search' %}</button></li>
+          <li><a href="" class="nav-button">{% render 'icon-user' %}</a></li>
+          <li><button type="button" class="nav-button" @click="$dispatch('toggle-cart')">{% render 'icon-cart' %}</button></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+{% render 'mini-cart' %}
+
+<div class="cart-drawer-container"
+      x-data="{search: false}"
+      x-show="search"
+      @toggle-search.window="search = !search">
+
+  <div class="drawer-backdrop"
+        x-show="search"
+        @click="search = false">
+    <div class="drawer-content"
+          x-show="search"
+          x-transition:enter="cart-enter"
+          x-transition:enter-start="cart-enter-start"
+          x-transition:enter-end="cart-enter-end"
+          x-transition:leave="cart-leave"
+          x-transition:leave-start="cart-leave-start"
+          x-transition:leave-end="cart-leave-end">
+
+      <button type="button" class="close-drawer" @click="search = false">{% render 'icon-close' %}</button>
+
+      <div class="content-container">
+        search form
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+{% schema %}
+  {
+    "name":  "Header",
+    "settings": [
+      {
+        "type": "link_list",
+        "id": "main_menu",
+        "label": "Select Navigation Menu",
+
+      }
+    ]
+  }
+{% endschema %}
