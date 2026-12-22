@@ -13,8 +13,8 @@
     "logo_width": 50,
     "type_header_font": "poppins_n4",
     "type_body_font": "nunito_sans_n4",
-    "primary_color": "#00CAFF",
-    "secondary_color": "#00FFDE",
+    "primary_color": "#4750EF",
+    "secondary_color": "#977DFF",
     "sections": {
       "announcement-bar": {
         "type": "announcement-bar",
